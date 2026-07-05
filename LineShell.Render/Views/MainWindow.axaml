@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LineShell.Render.ViewModels"
+        xmlns:models="using:LineShell.Utils"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LineShell.Render.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="LineShell"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="Full"
+        Background="#0C0C0C"
+        Foreground="#FFFFFF"
+        FontFamily="JetBrains Mono, Consolas, monospace"
+        FontWeight="SemiBold"
+        FontSize="14">
+
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="*, Auto" Margin="15">
+            <ScrollViewer Grid.Row="0" 
+                          VerticalScrollBarVisibility="Auto" 
+                          HorizontalScrollBarVisibility="Disabled"
+                          Margin="0,0,0,10">
+                <ItemsControl ItemsSource="{Binding OutputLines}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:ShellOutput">
+                            <TextBlock Text="{Binding Text}" 
+                                       Foreground="{Binding Color, TargetNullValue=#FFFFFF}" 
+                                       FontFamily="JetBrains Mono, Consolas, monospace"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       Margin="0,2,0,2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="┏━[C:\Users\LineShell]━(main)" 
+                           Foreground="#4CAF50" 
+                           FontFamily="JetBrains Mono, Consolas, monospace"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,2"/>
+                
+                <Grid ColumnDefinitions="Auto, *">
+                    <TextBlock Grid.Column="0" 
+                               Text="┗━&amp;&gt; " 
+                               Foreground="#FF5722" 
+                               FontFamily="JetBrains Mono, Consolas, monospace"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+                    
+                    <TextBox Grid.Column="1" 
+                             Text="{Binding InputCommand, Mode=TwoWay}"
+                             Background="Transparent"
+                             Foreground="#FFFFFF"
+                             BorderThickness="0"
+                             Watermark="Enter command here..."
+                             CaretBrush="#FFFFFF"
+                             FontFamily="JetBrains Mono, Consolas, monospace"
+                             FontWeight="SemiBold"
+                             VerticalAlignment="Center"
+                             Margin="5,0,0,0">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding SendCommand}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                </Grid>
+            </StackPanel>
+        </Grid>
+</Window>
